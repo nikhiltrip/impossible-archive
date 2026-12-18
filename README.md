@@ -22,6 +22,8 @@ These visual explanations use illustrative inputs. I do not publish clinical rec
 
 I used HTML, CSS, and JavaScript, with SVG and Canvas for the visual elements. I built the cabinet and room directly in CSS and hosted the font locally. The site does not need a backend, API keys, or a framework build step.
 
+The files in `dist/` are hand-written source, not generated build output. Edit them directly. When changing `app.js` or the résumé PDF, update the corresponding cache keys in `dist/index.html` and the résumé link in `dist/app.js`.
+
 I included keyboard navigation, direct section links, an Escape shortcut to return to the room, reduced-motion support, and layouts for smaller screens. I do not use tracking or analytics.
 
 ## Run my portfolio locally

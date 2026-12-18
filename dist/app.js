@@ -27,7 +27,7 @@ const entries = {
       subtitle: "Application forms and review, in one place.",
       body: "A team project for creating application forms and keeping track of candidates. Reviewers can rate submissions, leave comments, and move applicants through each stage.",
       notes:
-        "Contributed to the React, Node.js, and PostgreSQL application, with analytics, CSV exports, migrations, and Docker setup. Source code is available; a public sandbox is not deployed.",
+        "Contributed to the React, Node.js, and PostgreSQL portal, with parameterized SQL, bcrypt authentication, review analytics, and Docker setup. Tested with mock applications. Source code is available; a public sandbox is not deployed.",
       tags: ["React", "Node.js", "PostgreSQL", "Docker"],
       art: "ats",
       link: "https://github.com/beck-2/ATS",
@@ -53,7 +53,7 @@ const entries = {
       subtitle: "Making sense of campus discussion posts.",
       body: "A working Python pipeline and React dashboard for exploring campus discussions, topic changes, and post engagement. Tested on synthetic posts with artificial upvote counts.",
       notes:
-        "Implemented CSV/JSON ingestion, text preprocessing, topic analysis, and time-based training and evaluation. The dashboard shows sample posts, trends, and model results. Real campus data collection and evaluation are the next steps; predictive performance on real posts remains unverified.",
+        "Implemented CSV/JSON ingestion, LDA topics, TF-IDF features, and XGBoost training with chronological evaluation on synthetic posts. The dashboard shows sample posts, trends, and model results. Real campus data collection and evaluation remain next steps; performance on real posts is unverified.",
       tags: ["Python", "React", "Text analysis"],
       art: "topics",
       link: "https://github.com/nikhiltrip/campustrends",
@@ -64,13 +64,13 @@ const entries = {
       id: "P—005",
       category: "DATA PIPELINES × DASHBOARDS",
       subtitle: "Comparing the same prop across different sources.",
-      body: "Matches sports projections with odds for the same player, statistic, and line. The dashboard supports searching and filtering results to inspect estimated pricing differences.",
+      body: "Compares sportsbook prices for the same player, statistic, and line, using exact-line consensus to estimate positive expected-value (+EV) pricing edges.",
       notes:
-        "Built the collection and probability logic in Python, an Express API, and a React interface. Live collection and the refresh workflow need more work before the prototype can support a dependable live demo.",
-      tags: ["Python", "Express", "React", "Data collection"],
+        "Built Python collection with asynchronous Playwright adapters and a public-feed collector. Added SQLite historical tracking, an Express.js API, and a React dashboard to inspect quotes, filter props, and review saved estimates. Pricing edges are estimates; saved outcomes are hypothetical.",
+      tags: ["Python", "Playwright", "SQLite", "Express.js", "React"],
       art: "odds",
       link: "https://github.com/nikhiltrip/propshop",
-      status: "PROTOTYPE",
+      status: "LOCAL RESEARCH DASHBOARD",
     },
   ],
   experience: [
@@ -103,11 +103,11 @@ const entries = {
       title: "Rivet Industries",
       id: "E—003",
       category: "SOFTWARE ENGINEERING INTERN",
-      subtitle: "Processing SPAD sensor images with Python.",
-      body: "Worked on sensor-image pipelines and engineering tools at Rivet Industries, helping process image data and automate parts of the development workflow.",
+      subtitle: "Sensor pipelines, XR camera switching, and systems debugging.",
+      body: "Built Python ETL and ADB automation for SPAD sensor images alongside a C++ 9-axis sensor-fusion binary (Fusion.h). The binary published head-orientation azimuth over ZeroMQ/UDP; a Python switcher used that stream to select among four RTSP camera feeds based on viewing direction.",
       notes:
-        "Contributed to ETL and signal-processing workflows, automated tests, and Docker-based development and deployment tooling. The work focused on making processing and verification easier to repeat.",
-      tags: ["Python", "ETL", "Docker", "CI/CD"],
+        "Investigated CPU spikes and crashes on Android puck devices with adb/top and Python stress tests, then added time-based dwell hysteresis to stabilize camera switching. Containerized Linux/ARM cross-compilation toolchains and internal services with Docker and WSL.",
+      tags: ["C++", "Python", "Android", "RTSP", "ZeroMQ", "Docker"],
       art: "sensor",
       status: "SUMMER 2025",
     },
@@ -193,7 +193,7 @@ function render() {
   } else if (current === "education") {
     content.innerHTML = `<div class="education-card"><span class="eyebrow">LOS ANGELES, CALIFORNIA</span><h3>University of California,<br>Los Angeles</h3><p>Bachelor of Science in Computer Science<br>Expected graduation: June 2028</p><div class="tags"><span>UCLA</span><span>Computer Science</span><span>Class of 2028</span></div></div><article class="document"><h4>QUESTIONS I KEEP COMING BACK TO</h4><div class="interest-list"><p><small>01</small>How much freedom do we have when software shapes our choices?</p><p><small>02</small>Does a model understand, or does it only predict?</p><p><small>03</small>Whose values decide what a system calls “better”?</p><p><small>04</small>Who is responsible when well-built software causes harm?</p></div></article>`;
   } else {
-    content.innerHTML = `<p class="contact-sub">Want to talk about software, research, or something you found in the archive? I’d love to hear from you.</p><a class="contact-link" href="mailto:nikhiltrip1@gmail.com"><span>Email <small>nikhiltrip1@gmail.com</small></span><span>↗</span></a><a class="contact-link" href="https://github.com/nikhiltrip" target="_blank" rel="noopener"><span>GitHub <small>@nikhiltrip</small></span><span>↗</span></a><a class="contact-link" href="https://www.linkedin.com/in/nikhil-tripathi-443689233" target="_blank" rel="noopener"><span>LinkedIn <small>LET’S CONNECT</small></span><span>↗</span></a><a class="contact-link" href="Nikhil-Tripathi-Resume.pdf?v=milemark" target="_blank" rel="noopener"><span>Résumé <small>PDF / OPEN FILE</small></span><span>↗</span></a><p class="contact-note">FROM THE PERSONAL ARCHIVE OF NIKHIL TRIPATHI.</p>`;
+    content.innerHTML = `<p class="contact-sub">Want to talk about software, research, or something you found in the archive? I’d love to hear from you.</p><a class="contact-link" href="mailto:nikhiltrip1@gmail.com"><span>Email <small>nikhiltrip1@gmail.com</small></span><span>↗</span></a><a class="contact-link" href="https://github.com/nikhiltrip" target="_blank" rel="noopener"><span>GitHub <small>@nikhiltrip</small></span><span>↗</span></a><a class="contact-link" href="https://www.linkedin.com/in/nikhil-tripathi-443689233" target="_blank" rel="noopener"><span>LinkedIn <small>LET’S CONNECT</small></span><span>↗</span></a><a class="contact-link" href="Nikhil-Tripathi-Resume.pdf?v=resume-ec471a6f451d" target="_blank" rel="noopener"><span>Résumé <small>PDF / OPEN FILE</small></span><span>↗</span></a><p class="contact-note">FROM THE PERSONAL ARCHIVE OF NIKHIL TRIPATHI.</p>`;
   }
 }
 function renderDocument() {
