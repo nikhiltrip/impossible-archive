@@ -24,7 +24,17 @@ I used HTML, CSS, and JavaScript, with SVG and Canvas for the visual elements. I
 
 The files in `dist/` are hand-written source, not generated build output. Edit them directly. When changing `app.js` or the résumé PDF, update the corresponding cache keys in `dist/index.html` and the résumé link in `dist/app.js`.
 
-I included keyboard navigation, direct section links, an Escape shortcut to return to the room, reduced-motion support, and layouts for smaller screens. I do not use tracking or analytics.
+I included keyboard navigation, direct section links, an Escape shortcut to return to the room, reduced-motion support, and layouts for smaller screens.
+
+## Visitor analytics
+
+`dist/analytics.js` loads Vercel Web Analytics only on `nikhiltrip.vercel.app`. Local previews and preview deployment domains do not send data. The main portfolio and public research summary both load this shared script. It strips query strings and hashes from page/event URLs and does not add visitor identities or record page content.
+
+In the Vercel project dashboard, open **Analytics**, enable **Web Analytics** if needed, then deploy this change. Pageviews, referrers when available, and approximate visitor locations appear there after collection starts; this cannot reconstruct earlier visits or identify an individual Google recruiter or host. A Google referrer can mean Google Search, not a Google employee. Hash-based drawer navigation is not counted as separate pageviews.
+
+Both résumé links emit a `resume_click` custom event with a `placement` of `header` or `contact`, using delegated click handling for the dynamically rendered contact link. Custom events require Vercel Pro or Enterprise; Hobby supports pageview analytics but not this click report. No plan upgrade is performed by this code. A click means a link was activated, not that the PDF was read. Direct PDF visits cannot execute this browser script.
+
+After deployment, visit the portfolio with blocking extensions disabled and check Analytics for the pageview. On an eligible plan, activate each résumé link and check the `resume_click` event and placement property. If the analytics script returns 404, enable Web Analytics and redeploy. A blocked analytics request does not affect navigation or opening the PDF.
 
 ## Run my portfolio locally
 
